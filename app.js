@@ -37,10 +37,32 @@ function draw(){
 $('sample').onchange=draw
 for(let k of ['left','right','core'])$(k).onchange=()=>{$('sample').selectedIndex=6;draw()}
 draw()
-$('run').onclick=()=>{
- let z=predict(current),p=1/(1+Math.exp(-z))
- $('result').innerHTML=(p>=.5?'Permeable':'Non-permeable')+' · '+p.toFixed(4)+'<meter aria-label="Model score" value="'+p+'"></meter>Logit '+z.toFixed(3)+' · threshold 0.50'
+const threshold=0.5
+function explainPrediction(z){
+ const p=1/(1+Math.exp(-z))
+ const positive=p>=threshold
+ const label=positive?'BBB+ · Permeable':'BBB− · Non-permeable'
+ const score=p.toFixed(4)
+ const cutoff=threshold.toFixed(2)
+ const comparison=p===threshold?'equal to':positive?'above':'below'
+ return `<div class="prediction">
+   <div class="verdict"><strong>${label}</strong><span>BBB+ score <b>${score}</b></span></div>
+   <div class="scale" aria-hidden="true">
+     <div class="track"><i style="left:${threshold*100}%"></i><span style="left:${p*100}%"></span></div>
+     <div class="ticks"><span>0 · BBB−</span><span>${cutoff} cutoff</span><span>BBB+ · 1</span></div>
+   </div>
+   <p>The score is ${comparison} the ${cutoff} cutoff, so the model predicts <b>${positive?'BBB+':'BBB−'}</b>. Higher scores favor the permeable class. The score does not tell us how much of a dose enters the brain.</p>
+   <details><summary>How do the logit and threshold work?</summary>
+    <p><b>Logit (${z.toFixed(3)})</b> is the network’s raw output. Negative values favor BBB−, positive values favor BBB+, and zero gives a score of 0.50.</p>
+    <p><b>Sigmoid</b> converts the logit to a score between 0 and 1. For this molecule,</p>
+    <math display="block"><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mo>(</mo><mn>${z.toFixed(3)}</mn><mo>)</mo></mrow></msup></mrow></mfrac><mo>≈</mo><mn>${score}</mn></math>
+    <p><b>Threshold (${cutoff})</b> is the decision rule used in testing. Scores at or above it get BBB+. Lower scores get BBB−. A score of 0.49 and one of 0.51 give different labels even though the scores are close.</p>
+    <p>We haven’t established that a score of 0.90 means 90% of molecules with that score are permeable. That would require checking calibration on held-out data.</p>
+    <a href="#results">See how often the model was right →</a>
+   </details>
+ </div>`
 }
+$('run').onclick=()=>{$('result').innerHTML=explainPrediction(predict(current))}
 const names=['Random · 6 layers','Random · 1 layer','Random · 2 layers','Scaffold · 2 layers (demo)','Scaffold · 2 layers, regularized']
 $('rows').innerHTML=metrics.map((m,i)=>'<tr><td>'+names[i]+'</td>'+['accuracy','roc_auc','precision','sensitivity'].map(k=>'<td>'+(k==='roc_auc'?m[k].toFixed(3):(100*m[k]).toFixed(1)+'%')+'</td>').join('')+'</tr>').join('')
 $('sample').addEventListener('change',()=>{if($('sample').selectedIndex===6)document.querySelector('details').open=true})
