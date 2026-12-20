@@ -2,6 +2,12 @@
 // keeps long explanations clear of the scrollable model comparison table.
 (()=>{
  const terms={
+  embedding:'A learned list of numbers describing an atom and its surroundings. Each layer gives every atom 32 updated values.',
+  'message passing':'Each atom uses information from its bonded neighbors to update its own vector. Each round extends the reach by one bond.',
+  'vector':'An ordered list of numbers. A column vector stacks them vertically.',
+  'edges':'Connections between atoms. Each bond carries one message in each direction.',
+  'nodes':'The points in the graph. Here each represents a heavy atom, with its hydrogen count included as a feature.',
+  'molecular features':'Whole-molecule measurements such as molecular weight and polar surface area. These join the pooled atom vectors before classification.',
   ROC:'Receiver operating characteristic. The ROC curve plots the fraction of positives detected against the fraction of negatives incorrectly flagged as the cutoff changes.',
   AUC:'Area under the curve. Here it measures how well scores rank BBB+ above BBB− across cutoffs. A value of 1 is perfect ranking and 0.5 is chance ranking.',
   accuracy:'The fraction of all predictions that match the recorded labels. Here 695 of 776 test molecules were classified correctly.',
@@ -63,7 +69,7 @@
    }))
   }
  }
- document.querySelectorAll('#results, #math article, #network p, #overview .stats').forEach(annotate)
+ document.querySelectorAll('#results, #math article, #network p, #network .flowPanel figcaption, #overview .stats').forEach(annotate)
  document.addEventListener('pointerdown',e=>{if(active&&!active.contains(e.target))close()})
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
  window.addEventListener('scroll',close,true)

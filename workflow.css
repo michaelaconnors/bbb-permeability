@@ -1,0 +1,60 @@
+#network h1{margin-bottom:12px}
+#network .introLine{max-width:100%;margin:8px 0 22px}
+.flowPanel{border-radius:16px;border:1px solid #324560;background:linear-gradient(135deg,#16283f 0,#121e33 75%);overflow:hidden}
+.overviewFlow,.zoomFlow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:22px 0 18px}
+.zoomFlow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flowPanel figure{position:relative;margin:0;padding:0 18px;text-align:center;min-width:0}
+.flowPanel figure+figure{border-left:1px solid #2b405b}
+.flowPanel figure+figure:before{content:"→";position:absolute;background:#152339;left:-14px;top:43%;width:28px;height:28px;line-height:24px;color:#7d9fc8;font-size:24px}
+.flowPanel h3{font-size:18px;letter-spacing:-.025em;margin:0 0 7px}
+.flowPanel figcaption{margin:5px auto 0;max-width:290px;color:#bfcee0;font-size:14px;line-height:1.45}
+.flowPanel svg{max-width:296px;margin:auto;overflow:visible;font-variant-numeric:tabular-nums}
+.zoomFlow svg{max-width:312px}
+.flowPanel .coreFlow h3,.zoomFlow h3{color:#66e2d0}
+.underFlow,.focusHead,.flowControls,.underFlow span{display:flex;align-items:center;flex-wrap:wrap}
+.underFlow{justify-content:center;border-top:1px solid #2b405b;gap:10px 28px;padding:12px 16px;color:#a9bfd7;background:#0e1a2d;font-size:14px}
+.underFlow i{width:10px;height:10px;border-radius:50%;margin-right:7px;background:#82bdff}
+.underFlow span:nth-child(2) i{background:#ffb876}
+.underFlow span:nth-child(3) i{background:#ffb876;outline:2px solid #52e4c9;outline-offset:2px}
+.underFlow .barKey i{border-radius:1px;width:9px;height:16px;background:linear-gradient(#97ffed 27%,transparent 27% 36%,#33bbae 36% 63%,transparent 63% 73%,#247078 73%)}
+.focusHead{justify-content:space-between;gap:10px;margin:32px 0 5px}
+.focusHead h2{margin:0}
+.flowControls{gap:12px}
+.flowControls button,.flowControls select{font-size:15px;width:auto;margin:0;padding:8px 12px}
+.flowControls select{margin-left:4px;border-color:#405b7c}
+.flowControls button{min-width:130px}
+.focusPanel .underFlow{justify-content:space-between}
+.moreGraph h2{margin-bottom:4px;font-size:24px}
+.moreGraph>p{margin:0 0 10px}
+.moreGraph>details{border-bottom:1px solid #354762}
+.moreGraph>details>summary{padding:15px 0;color:#b5d8ff;font-size:17px;font-weight:550;list-style:none;display:flex;align-items:center;gap:12px}
+.moreGraph>details>summary:before{content:'+';color:#56d9c4;font-size:22px;line-height:1}
+.moreGraph>details[open]>summary:before{content:'−'}
+.moreGraph>details>summary::-webkit-details-marker{display:none}
+.moreGraph{margin-bottom:22px}
+.moreGraph .vecTop{margin:0 0 16px;padding-top:0;border:0}
+.flowPulse{animation:glowFlow .9s ease-out 1;transform-box:fill-box;transform-origin:center}
+@keyframes glowFlow{0%{opacity:.35;transform:scale(.87)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.flowPulse{animation:none}}
+@media(max-width:970px){
+.overviewFlow{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}
+.overviewFlow figure:nth-child(3){border:0}
+.overviewFlow figure:nth-child(3):before{display:none}
+.overviewFlow svg{max-width:224px}
+.zoomFlow figure{padding:0 11px}
+}
+@media(max-width:780px){
+.zoomFlow{grid-template-columns:1fr;gap:22px}
+.zoomFlow figure+figure{border-left:0;border-top:1px solid #2b405b;padding-top:24px}
+.zoomFlow figure+figure:before{content:'↓';left:calc(50% - 14px);top:-13px}
+.underFlow{gap:8px 16px;font-size:13px}
+}
+@media(max-width:525px){
+.overviewFlow figure{padding:0 8px}
+.overviewFlow h3{font-size:14px;min-height:32px;display:flex;justify-content:center;align-items:center;margin:0}
+.overviewFlow figcaption{font-size:12px}
+.overviewFlow figure+figure:before{font-size:17px;width:18px;left:-10px}
+.overviewFlow{padding-top:12px}
+#network h1{font-size:32px}
+.flowControls{margin:5px 0}
+}
