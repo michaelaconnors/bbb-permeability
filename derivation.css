@@ -1,0 +1,84 @@
+#math{max-width:976px;--mint:#66e4cc;--sky:#93caff;--gold:#ffca90;--line:#304560}
+#math>p{margin:10px 0 24px}
+#math .mathMap{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(110deg,#182b43,#132137);padding:20px 0;border:1px solid var(--line);border-radius:14px}
+.mathMap div{position:relative;display:grid;text-align:center;gap:3px;align-content:center}
+.mathMap div+div{border-left:1px solid var(--line)}
+.mathMap div+div:before{content:'→';position:absolute;top:50%;left:-14px;transform:translateY(-50%);color:#9cb3cd;font-size:22px;line-height:28px;width:28px;background:#16263c}
+.mathMap span{font-weight:600;color:#ebf4ff;font-size:15px}
+.mathMap strong{color:var(--mint);font-size:clamp(18px,2.3vw,24px);letter-spacing:-.025em}
+.mathMap em{font:14px system-ui;color:#b4c7e0}
+.mathJumps,.mathControls,.mathControls div{display:flex;align-items:center;flex-wrap:wrap}
+.mathJumps{gap:4px 24px;margin:10px 0 24px}
+#math .mathJumps button,#math .mathControls button{font:600 14px system-ui;background:none;color:var(--sky);margin:0;width:auto;padding:7px 0}
+#math .mathJumps button:hover{color:#fff}
+#derivation h2{margin:40px 0 12px;scroll-margin-top:92px}
+#derivation h2:first-child{margin-top:0}
+#derivation p{font-size:16px;line-height:1.58;margin:8px 0 14px;max-width:860px}
+#derivation details{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:0 20px;background:#131f33}
+#derivation summary{padding:13px 0;font-size:16px;font-weight:600}
+#derivation table{white-space:normal;font-variant-numeric:tabular-nums;margin-bottom:16px}
+#derivation td,#derivation th{padding:8px 12px;font-size:15px}
+#derivation td:last-child{white-space:nowrap;color:var(--sky)}
+#derivation tr:last-child td{border:0}
+#derivation .mathControls{position:sticky;top:6px;z-index:4;justify-content:space-between;gap:8px 14px;background:#15243a;border:1px solid #3d5572;border-radius:12px;padding:10px 16px;box-shadow:0 6px 18px #070f1c60;margin:20px 0;color:#cad9ed}
+#derivation .mathControls div{gap:4px}
+#math .mathControls button{border-radius:7px;padding:7px 12px}
+#math .mathControls button[aria-pressed=true]{background:#24504f;color:#91ffea}
+#math .mathControls button:hover{color:white}
+#math .mathControls label{display:flex;align-items:center;gap:5px;cursor:pointer;color:#d1dff2}
+#math .mathControls input{accent-color:#4ed7bf;width:16px;height:16px}
+#math .mathControls output{color:var(--gold);font:500 14px system-ui}
+#derivation article{margin:18px 0;padding:22px 26px;background:#142238}
+#derivation h3{display:flex;align-items:baseline;gap:12px;font-size:21px;margin:0 0 10px;letter-spacing:-.025em}
+#derivation h3 span{color:var(--mint);font:600 14px ui-monospace,monospace;letter-spacing:.05em}
+#derivation .reverse h3 span{color:var(--gold)}
+#derivation .eq{margin:10px 0 0;border:1px solid #2b405c;padding:15px 12px;max-width:100%;background:#0c182b;overflow:auto}
+#derivation math{font-size:1.12em;color:#f1f7ff;vertical-align:middle;margin:0}
+#derivation .eq math{font-size:1.38rem;display:block math;width:max-content;margin:5px auto;white-space:nowrap}
+#derivation .eq math+math{margin-top:20px}
+#derivation .dim{font:500 .81rem system-ui;letter-spacing:.015em;color:var(--sky)}
+#derivation .weight .dim{color:var(--gold)}
+#derivation .answer .dim{color:var(--mint)}
+#derivation .shapeCheck{color:#b8cfeb;font:500 14px/1.65 system-ui;font-variant-numeric:tabular-nums;text-align:center;border-top:1px solid #263a54;padding-top:10px;margin:13px auto 0;width:fit-content;min-width:min(100%,360px)}
+#derivation .shapeCheck strong{font-weight:600;color:var(--mint)}
+#derivation article p:last-child{margin:13px 0 0}
+#derivation .routeExample{max-width:540px;margin:auto}
+#derivation .mathLegend{font-size:14px;display:flex;flex-wrap:wrap;gap:5px 22px}
+.mathLegend span{color:var(--sky)}
+.mathLegend span+span{color:var(--gold)}
+.mathLegend span:last-child{color:var(--mint)}
+#derivation .mathTip{color:#b7cbe0;font-size:14px}
+#derivation .weightGrid{overflow:auto}
+#derivation .noShapes .shapeCheck{display:none}
+#derivation .derivPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#derivation .derivPair>*{min-width:0}
+@media(max-width:760px){
+ #math .mathMap{grid-template-columns:1fr 1fr;row-gap:18px;padding:16px 0}
+ .mathMap div:nth-child(3){border:0}.mathMap div:nth-child(3):before{display:none}
+ .mathMap em{font-size:12px}.mathMap span{font-size:14px}
+ .mathJumps{gap:0 14px}
+ #derivation article{padding:16px 12px}
+ #derivation h3{font-size:18px;gap:8px}
+ #derivation details{padding:0 12px}
+ #derivation td,#derivation th{padding:8px 5px;font-size:13px}
+ #derivation .eq{padding:12px 5px}
+ #derivation .eq math{font-size:clamp(16px,4.45vw,20px)}
+ #derivation .dim{font-size:.68rem}
+ #derivation .shapeCheck{font-size:13px}
+ #derivation .mathControls{padding:8px 10px;gap:6px;top:2px}
+ #math .mathControls button{padding:6px 8px;font-size:13px}
+ #math .mathControls label,#math .mathControls output{font-size:13px}
+ #derivation .derivPair{grid-template-columns:1fr;gap:0}
+ #derivation h2{scroll-margin-top:116px}
+}
+#derivation .splitEq,#derivation .noShapes .mathLegend{display:none}
+#derivation .splitEq math+math{margin-top:10px}
+#derivation h3 strong{font-weight:670}
+#derivation .dim{font-variant-numeric:tabular-nums}
+@media(max-width:560px){
+ #derivation .wideEq{display:none}
+ #derivation .splitEq{display:block}
+ #derivation .splitEq math{font-size:clamp(14px,4.05vw,19px)}
+ #derivation .splitEq .dim{font-size:clamp(10px,2.85vw,13px)}
+ #derivation .shapeCheck strong{white-space:nowrap}
+}
