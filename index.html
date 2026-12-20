@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Crossing the blood–brain barrier · Michael Connors</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,92%);background:#0f172a;color:#c8d7ea;font:17px/1.65 system-ui}nav,footer{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid #344461;font-size:15px}nav strong{margin-right:auto;color:white}a{color:#9cb3cd;text-decoration:none}a:hover,a.active,b,small{color:#2dd4bf}small{font:600 13px monospace;letter-spacing:2px;text-transform:uppercase}section{padding:52px 0}h1,h2,h3{color:#f5f9ff;line-height:1.13;letter-spacing:-.04em}h1{font-size:clamp(38px,5vw,66px);margin:16px 0}h2{font-size:32px}p{max-width:760px}.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center}.box,article{background:#19273f;border:1px solid #334765;border-radius:18px;padding:24px;margin:18px 0}button,.cta,select{display:inline-block;background:#2dd4bf;color:#08232b;border:none;padding:13px 18px;border-radius:9px;font:bold 16px system-ui;cursor:pointer;margin:6px 0}.cta:hover{color:#08232b;background:#75efdf}select{background:#0f172a;color:white;width:100%;border:1px solid #486080}svg{width:100%;display:block}code,pre{color:#9bd2ff;overflow:auto;font:16px/1.9 monospace}code{overflow-wrap:anywhere}pre{background:#101b30;padding:16px;border-radius:10px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:left;padding:12px;border-bottom:1px solid #384864}article{max-width:860px}footer{border-top:1px solid #344461;border-bottom:none}#result{font-weight:bold;color:#2dd4bf}meter{width:100%;height:24px} @media(max-width:760px){.grid{grid-template-columns:1fr;gap:10px}nav{gap:12px}nav strong{width:100%}section{padding:25px 0}.box,article{padding:14px}}
+</style>
+<nav><strong>Michael Connors　 /　 MPNN</strong><a href="#overview">Overview</a><a href="#lab">Molecule lab</a><a href="#network">Network</a><a href="#math">Derivation</a><a href="#results">Results</a></nav>
+<section id=overview><div class=grid><div><small>Computational neuroscience · 02</small><h1>Crossing the<br>blood–brain<br>barrier</h1><p>Can a molecule’s structure tell us whether it reaches the brain? Explore how a neural network turns atoms and bonds into a prediction.</p><a class=cta href="#lab">Build a molecule →</a></div>
+<div class=box><svg viewBox="0 0 500 420" role=img aria-label="Brain capillary wall with endothelial tight junctions, a carrier, an efflux pump and astrocyte endfeet">
+<defs><linearGradient id=blood x2="0" y2="1"><stop stop-color="#542940"/><stop offset="1" stop-color="#321f38"/></linearGradient><marker id=arr markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#fff"/></marker><g id=r><ellipse rx="37" ry="18" fill="#f36b79"/><ellipse rx="23" ry="10" fill="#ae394f"/></g></defs>
+<rect width="500" height="150" rx="18" fill="url(#blood)"/><use href="#r" transform="translate(88 84) rotate(22)"/><use href="#r" transform="translate(290 57) rotate(-22)"/>
+<path d="M0 236H500" stroke="#8298bd" stroke-width="10"/>
+<g fill="#295588" stroke="#75bbff" stroke-width="2"><rect y="138" width="246" height="89" rx="24"/><rect x="254" y="138" width="246" height="89" rx="24"/></g>
+<path d="M237 157h26m-26 16h26m-26 16h26" stroke="#ffcd7d" stroke-width="6"/>
+<path d="M74 138v89M400 138v89" stroke="#2dd4bf" stroke-width="39" stroke-linecap="round"/>
+<path d="M74 113v142M400 211v-108" stroke="white" stroke-width="3" marker-end="url(#arr)"/>
+<path fill="#327e84" d="M120 400Q172 318 115 297C-70 296 -12 251 32 251Q72 302 103 249C199 238 246 269 181 291Q144 315 199 360L152 347Z M310 424Q379 326 300 294C198 293 214 248 294 248H472Q526 282 380 294L438 346L366 332Z"/>
+<g fill="white" font-size="16"><text x="18" y="31">Blood</text><text x="95" y="124">Carrier</text><text x="420" y="95">Efflux</text><text x="106" y="179">Endothelial</text><text x="106" y="199">cell</text><text x="270" y="177">Tight</text><text x="270" y="197">junction</text><text x="275" y="278">Astrocyte endfoot</text><text x="195" y="400">Brain tissue</text></g></svg></div></div>
+<h2>What makes crossing difficult?</h2><p>Tight junctions seal the gaps between brain capillary endothelial cells. A small molecule may diffuse through cell membranes, enter via a carrier, or get pumped back into blood. Astrocytes and pericytes help maintain the barrier.</p><p>Try dopamine and levodopa. A carrier helps levodopa cross the barrier, but the model only sees molecular features. When it misses that distinction, you’ve found a limitation worth studying.</p></section>
+<section id=lab hidden><small>Interactive inference</small><h1>Molecule lab</h1><div class=grid><div><label>Choose a molecule<select id=sample></select></label><div class=box><b>Or build a ring with two groups</b><p>Change any field to enter builder mode. Some combinations are equivalent by symmetry.</p><label>Ring<select id=core></select></label><label>Group A<select id=left></select></label><label>Group B<select id=right></select></label></div></div>
+<div class=box><small id=title></small><svg id=mol viewBox="0 0 440 235" aria-label="Molecular structure"></svg><p>Heavy-atom sketch · hydrogens and stereochemistry omitted</p><code id=smiles></code><p id=counts></p><button id=run>Predict permeability →</button><div id=result aria-live=polite></div></div></div>
+<p>Six examples and 432 builder combinations use precomputed RDKit features. The trained network runs locally when you click. The score is a sigmoid output, not a measured crossing rate or calibrated clinical probability. Examples may overlap training data.</p></section>
+<section id=network hidden><small>Architecture · 8,465 parameters</small><h1>From atoms to a score</h1>
+<div class=grid><div class=box><svg viewBox="0 0 410 460" id=net></svg></div><div><h2>1. Encode the graph</h2><p>Each atom starts with 38 values describing element, hybridization, local bonding, charge and other properties. Each bond becomes two directed edges with nine features including bond type, ring membership and charge difference.</p>
+<h2>2. Exchange messages</h2><p>Each atom receives a sum of messages from its neighbors. Its new 32 values combine that sum with its previous state. After two rounds, information has traveled up to two bonds.</p>
+<h2>3. Read the molecule</h2><p>For each channel, keep the average and largest activation across atoms. Add 11 molecular descriptors and pass the 75 values through 16 hidden units and one output.</p></div></div>
+<h2>The global features</h2><p>Molecular weight, heavy atom count, formal charge, logP, polar surface area, hydrogen bond donor and acceptor counts, molar refractivity, rotatable bonds, aromatic rings and fraction of sp³ carbons give the classifier a whole-molecule view.</p><a class=cta href="#math">Follow the equations →</a></section>
+<section id=math hidden><small>Mathematical walkthrough</small><h1>Forward and backward</h1>
+<p>Follow one molecule with label y ∈ {0,1}. Lowercase arrays below are column vectors, uppercase letters are matrices. A bar means the loss gradient with respect to that quantity. Each layer has its own weights. R is ReLU, which sets negative entries to zero.</p>
+<article><h2>01　Messages and updates</h2><p>Initialize hᵢ with atom features. For every bond from j to i, transform the sender and edge eⱼᵢ into the same space. Sum messages before applying the aggregate matrix.</p><pre>uⱼᵢ = N hⱼ + b + E eⱼᵢ
+mⱼᵢ = R(uⱼᵢ)
+sᵢ  = Σⱼ mⱼᵢ
+vᵢ  = S hᵢ + c + A sᵢ
+h′ᵢ = R(vᵢ)</pre><p>N and S are 32 × 38 in round one and 32 × 32 in round two. E is 32 × 9 and A is 32 × 32. Replace h with h′ and repeat once.</p></article>
+<article><h2>02　Pooling and loss</h2><p>Let n be the atom count and g the global features. Stack both summaries with g. The logit z becomes a score p. Binary cross-entropy penalizes confident errors.</p><pre>r = [Σᵢ hᵢ/n ‖ maxᵢ hᵢ ‖ g]
+t = W r + d       W ∈ ℝ¹⁶ˣ⁷⁵
+a = R(t)
+z = wᵀa + q
+p = 1 / (1 + exp(−z))
+L = −y log p − (1−y) log(1−p)</pre></article>
+<article><h2>03　Back through the classifier</h2><p>The sigmoid derivative cancels the denominator in the loss derivative. ⊙ multiplies matching entries. The indicator passes gradients only where ReLU was active.</p><pre>∂L/∂p = (p−y) / [p(1−p)]
+∂p/∂z = p(1−p)
+z̄ = p−y
+w̄ = z̄ a          q̄ = z̄
+t̄ = (z̄ w) ⊙ 1[t>0]
+W̄ = t̄ rᵀ         d̄ = t̄
+r̄ = Wᵀ t̄</pre><p>Split r̄ into mean, maximum and global blocks. Each atom receives 1/n of the mean gradient plus the maximum gradient for channels where it supplied the selected maximum. The last block gives the gradient for g.</p></article>
+<article><h2>04　Reverse each round</h2><p>Start at the second round. Each sum sends its gradient to every incoming message. Shared weights accumulate contributions from all atoms or directed bonds.</p><pre>v̄ᵢ  = h̄′ᵢ ⊙ 1[vᵢ>0]
+S̄   = Σᵢ v̄ᵢ hᵢᵀ
+c̄   = Σᵢ v̄ᵢ
+Ā   = Σᵢ v̄ᵢ sᵢᵀ
+s̄ᵢ  = Aᵀ v̄ᵢ
+m̄ⱼᵢ = s̄ᵢ
+ūⱼᵢ = m̄ⱼᵢ ⊙ 1[uⱼᵢ>0]
+N̄   = Σⱼ→ᵢ ūⱼᵢ hⱼᵀ
+Ē   = Σⱼ→ᵢ ūⱼᵢ eⱼᵢᵀ
+b̄   = Σⱼ→ᵢ ūⱼᵢ
+h̄ⱼ  = Sᵀ v̄ⱼ + Σᵢ:ⱼ→ᵢ Nᵀ ūⱼᵢ
+ēⱼᵢ = Eᵀ ūⱼᵢ  (per round)</pre><p>The atom gradient combines the self path and every outgoing message. Feed it into round one as the upstream gradient. Edge inputs are shared, so their gradients add across rounds. Input features stay fixed.</p><pre>θ ← θ − η (Σₖ ∇θ Lₖ) / batch size</pre><p>For plain mini-batch SGD, update each learned parameter θ using the average gradient and learning rate η.</p></article></section>
+<section id=results hidden><small>B3DB · classification</small><h1>How well does it travel?</h1><p>Random splits can put close chemical relatives on both sides of the split. A Murcko scaffold split groups molecules by their core structures, making it a tougher test here. Changes in scores across splits also reflect different test molecules.</p>
+<div class=box style="overflow:auto"><table><thead><tr><th>Model</th><th>Parameters</th><th>Accuracy</th><th>ROC AUC</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id=rows></tbody></table></div>
+<p>Each test set contains 776 molecules. Accuracy counts correct labels. ROC AUC measures ranking across thresholds. Precision asks how often a positive call is right. Recall asks how many positives were found. F1 is their harmonic mean.</p>
+<div class=grid><div><h2>Demo model</h2><p>The two-layer scaffold model correctly identified 401 of 490 positives and 232 of 286 negatives. It missed 89 positives and made 54 false positive calls.</p><p>After excluding conflicting group D labels, the scaffold split used 6,200 training and 775 validation molecules. Selected continuous features were standardized with training statistics.</p></div><div class=box><small>Random split · six layers</small><h3>Binary cross-entropy by epoch</h3><svg id=plot viewBox="0 0 420 230"></svg><b>Training</b>　<span style="color:#ffbd76">Validation</span></div></div>
+<h2>Training settings</h2><p>Both training scripts use SGD, batches of 32 and a 300-epoch limit. The two-layer script uses learning rate 0.01 and patience 30. The demo checkpoint is labeled seed 54 with no weight decay. The current script specifies seed 123, so these settings describe the script and cannot establish the exact saved run.</p><p>The six-layer random model uses learning rate 0.1, patience 60, seed 54 and no weight decay.</p></section>
+<footer>Michael Connors · Blood–brain barrier permeability <a href="https://github.com/michaelaconnors/bbb-permeability">Source on GitHub ↗</a></footer>
+<script src="graphs.js"></script><script src="weights.js"></script><script src="model.js"></script><script src="examples.js"></script><script src="groups.js"></script><script src="curve.js"></script><script src="metrics.js"></script><script src="app.js"></script></html>

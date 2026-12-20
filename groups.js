@@ -1,0 +1,1 @@
+const groups=["C","O","N","F","Cl","Br","OC","CC","C#N","C(=O)O","C(=O)N","N(C)C"];
