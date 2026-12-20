@@ -1,1 +1,1 @@
-const examples=["Caffeine","Dopamine","Levodopa","Aspirin","Nicotine","Ethanol"];
+const examples=["Caffeine","Dopamine","Aspirin","Nicotine","Ethanol"];

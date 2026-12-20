@@ -15,7 +15,7 @@ $('right').selectedIndex=1
 let current
 function draw(){
  const ix=k=>$(k).selectedIndex,i=ix('sample')
- current=graphs[i<6?i:6+144*ix('core')+12*ix('left')+ix('right')]
+ current=graphs[i<examples.length?i:examples.length+144*ix('core')+12*ix('left')+ix('right')]
  const [s,x,e,[src,dst],g,xy,atoms,bonds]=current
  $('result').textContent=''
  $('title').textContent=$('sample').value
@@ -35,7 +35,7 @@ function draw(){
  $('mol').innerHTML=svg
 }
 $('sample').onchange=draw
-for(let k of ['left','right','core'])$(k).onchange=()=>{$('sample').selectedIndex=6;draw()}
+for(let k of ['left','right','core'])$(k).onchange=()=>{$('sample').selectedIndex=examples.length;draw()}
 draw()
 const threshold=0.5
 function explainPrediction(z){
@@ -65,7 +65,7 @@ function explainPrediction(z){
 $('run').onclick=()=>{$('result').innerHTML=explainPrediction(predict(current))}
 const names=['Random · 6 layers','Random · 1 layer','Random · 2 layers','Scaffold · 2 layers (demo)','Scaffold · 2 layers, regularized']
 $('rows').innerHTML=metrics.map((m,i)=>'<tr><td>'+names[i]+'</td>'+['accuracy','roc_auc','precision','sensitivity'].map(k=>'<td>'+(k==='roc_auc'?m[k].toFixed(3):(100*m[k]).toFixed(1)+'%')+'</td>').join('')+'</tr>').join('')
-$('sample').addEventListener('change',()=>{if($('sample').selectedIndex===6)document.querySelector('details').open=true})
+$('sample').addEventListener('change',()=>{if($('sample').selectedIndex===examples.length)document.querySelector('details').open=true})
 let plot=''
 for(let i=0;i<=5;i++)plot+='<path d="M40 '+(200-36*i)+'h370" stroke="#415270"/><text x="2" y="'+(205-36*i)+'" fill="white">'+(i/10).toFixed(1)+'</text>'
 ;['train_loss','val_loss'].forEach((k,j)=>plot+='<polyline fill="none" stroke="'+(j?'#ffbd76':'#2dd4bf')+'" stroke-width="2.5" points="'+curve.map((r,i)=>(40+370*i/(curve.length-1))+','+(200-360*r[k])).join(' ')+'"/>')

@@ -1,0 +1,42 @@
+.graphIntro{display:grid;grid-template-columns:1.04fr 1fr;gap:34px;align-items:center}
+.graphIntro>*{min-width:0;margin:0}
+.graphIntro p{margin:10px 0 18px}
+.graphIntro h3{margin-top:16px}
+.atomColor{color:#82bdff}
+.edgeColor{color:#52e4c9}
+.hopHeader,.poolHead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:15px}
+.hopButtons{display:flex;gap:4px;background:#0b1628;border-radius:12px;padding:4px}
+.hops button{background:transparent;font-size:15px;color:#d6e8ff;width:auto;padding:11px 16px;margin:0}
+.hops button:hover{background:#23405a}
+.hops button[aria-pressed=true]{background:#52e4c9;color:#0d2234}
+.hops .hopPlay{border:1px solid #47c9b8;color:#69e8d6}
+#hopMap{background:#101c30;border-radius:12px}
+.hopLegend,.atomValues{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hopLegend span:before{content:"";display:inline-block;width:18px;border-top:3px solid #52e4c9;margin-right:6px;vertical-align:middle}
+.hopLegend span:nth-child(2):before{border-top:2px dashed #91bdff}
+.hopLegend span:last-child:before{border-color:#52657c}
+.hopRule{border-left:3px solid #82bdff;padding:6px 16px;font-size:15px}
+.sources{background:#101c30;border-radius:9px;padding:12px;font-size:15px}
+.sources b{display:block;font-size:18px}
+.poolHead select{width:84px;margin:0 0 0 8px}
+.heatRow{display:grid;grid-template-columns:32px repeat(32,1fr);gap:3px;margin-bottom:6px;align-items:center}
+.heatRow span{background:rgba(79,235,208,var(--a));height:33px;border-radius:3px;cursor:pointer}
+.heatRow span:hover,.heatRow span.selected{outline:2px solid #ffcb8d;outline-offset:0}
+#poolRead{font-variant-numeric:tabular-nums}
+.atomValues{margin:22px 0;justify-content:space-evenly}
+.atomValues b{color:#ffcb8d}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.readouts div{background:#101c30;border-radius:10px;padding:14px;text-align:center;font-size:15px}
+.readouts strong{display:block;color:#62e3d2;font-size:26px}
+.featureGuide>summary{font-weight:600;font-size:20px;padding:15px 0}
+@media(prefers-reduced-motion:reduce){.packet{display:none}}
+@media(max-width:800px){
+.graphIntro{grid-template-columns:1fr;gap:22px}
+.hops button{font-size:14px;padding:10px}
+.hopHeader{gap:10px}
+.hopLegend{font-size:12px}
+.heatRow{grid-template-columns:24px repeat(32,1fr);gap:1px}
+.heatRow span{height:26px}
+.atomValues{font-size:14px}
+.readouts div{font-size:13px;padding:9px}
+}
