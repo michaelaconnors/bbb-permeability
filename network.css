@@ -40,3 +40,63 @@
 .atomValues{font-size:14px}
 .readouts div{font-size:13px;padding:9px}
 }
+.vecTop,.vecMode,.pair,.updateSum,.senders,.vectorTables{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vecTop{margin:24px 0 15px;border-top:1px solid #384b67;padding-top:18px;flex-wrap:wrap}
+.vecMode{gap:4px;background:#0b1628;padding:4px;border-radius:10px}
+.vecMode button{margin:0;padding:9px 14px;background:none;color:#d7e4f2;white-space:nowrap;font-size:14px}
+.vecMode button[aria-pressed=true]{background:#52e4c9;color:#0f192a}
+.vectorTables,.senders{align-items:stretch;gap:22px}
+.vectorTables>div,.sender,.pair>div{min-width:0;flex:1}
+.features{display:grid;grid-template-columns:48px repeat(var(--cols),minmax(0,1fr));gap:4px;align-items:center;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;margin:10px 0}
+.features div{font-size:13px;color:#adbed6}
+.features span{background:#274a71;color:#d6edff;padding:8px 0;border-radius:5px}
+#bondMatrix span{background:#135054;color:#affff4}
+.features span.zero,#bondMatrix .zero{background:#101d30;color:#93adc5}
+#featureSource{display:block;max-width:400px}
+.slotList{display:grid;grid-template-columns:40px 1.7fr 1fr 1fr;max-width:650px;font-variant-numeric:tabular-nums;font-size:15px;overflow-wrap:anywhere}
+.slotList>*{padding:6px;border-bottom:1px solid #344461}
+.slotList .here{color:#0b1628;background:#6ce6ce}
+.strip{display:flex;gap:2px;height:22px;margin:8px 0}
+.strip i{flex:1;border-radius:2px;background:rgba(79,235,208,var(--alpha))}
+.strip i.picked{outline:2px solid #ffc185}
+#stateVector{margin:16px 0;background:#0e1b30;padding:12px;border-radius:9px}
+.sender,.mergeSum,.updateSum{padding:18px;background:#0e1b30;text-align:center;border-radius:12px;border:1px solid #32506a;font-variant-numeric:tabular-nums}
+.sender strong{color:#90caff;font-size:20px}
+.sender:nth-child(2) strong{color:#ffc185}
+.pair{gap:24px;margin-top:14px}
+.pair div{border-radius:6px;font-size:16px;color:#badcff;background:#1c3755;padding:8px 0}
+.pair div+div{color:#95eddf;background:#173d46}
+.pair em{display:block;font-size:13px;font-style:normal;color:#bed0e0}
+.projection div{font-weight:700}
+.projection{position:relative;margin-top:4px}
+.projection:after{content:"+";position:absolute;left:50%;transform:translateX(-50%)}
+.relu{font-size:14px;color:#b5c9e3;padding:10px 0}
+.msgOut b{font-size:20px;margin-left:10px}
+.mergeArms{width:52%;height:24px;margin:0 auto 22px;border:2px solid #73b6cd;border-top:0;border-radius:0 0 10px 10px;position:relative}
+.mergeArms:after{content:"";position:absolute;bottom:-24px;left:50%;height:22px;border-left:2px solid #73b6cd}
+.mergeSum{max-width:520px;margin:auto}
+.mergeSum strong{display:block;color:#65efdc;font-size:20px}
+.updateSum{justify-content:space-evenly;margin-bottom:18px}
+.updateSum b{display:block;font-size:20px}
+#messageVectors{margin-top:12px}
+.codeGuide pre{font-size:15px}
+button.term,.hops button.term,button.term:hover{display:inline;background:none;border:0;color:inherit;font:inherit;text-align:inherit;line-height:inherit;width:auto;margin:0;padding:0;text-decoration:underline dotted #79bdeb;text-underline-offset:4px;cursor:help}
+button.term:hover,button.term:focus-visible,button.term[aria-describedby]{color:#91ddff}
+#definition{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 20px));background:#eff9ff;color:#10203b;border-radius:10px;border-left:5px solid #23bea9;box-shadow:0 10px 32px #0006;font:15px/1.5 system-ui;padding:14px;pointer-events:none}
+@media(max-width:850px){
+.vectorTables{flex-direction:column;gap:12px}
+.hops .hopButtons{gap:0;flex-wrap:wrap}
+.hops .hopButtons button{padding:10px 8px}
+}
+@media(max-width:580px){
+.features{font-size:12px;grid-template-columns:37px repeat(var(--cols),minmax(0,1fr));gap:2px}
+.features div{font-size:11px}
+.slotList{grid-template-columns:33px 1.5fr 1fr 1fr;font-size:13px}
+.slotList>*{padding:4px 2px}
+.senders{flex-direction:column;gap:28px;position:relative}
+.senders:before{content:"+";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#52e4c9;font-size:23px}
+.mergeArms{visibility:hidden;height:0}
+.updateSum{padding:12px 5px;gap:3px;font-size:13px}
+.updateSum b,.mergeSum strong{font-size:16px}
+.poolHead select{width:64px;padding:9px;margin-left:2px}
+}

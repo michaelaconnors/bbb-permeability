@@ -13,17 +13,19 @@
   const target=$('targetAtom').selectedIndex
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===depth))
   // Work back from the target. Include the previous state itself at every step.
-  const active=[new Set(),new Set(),new Set()]
+  const active=Array.from({length:7},()=>new Set())
   active[depth].add(target)
+  const start=Math.max(0,depth-2)
   for(let row=depth;row>0;row--){
    active[row].forEach(i=>active[row-1].add(i))
    dst.forEach((i,k)=>{if(active[row].has(i))active[row-1].add(src[k])})
   }
   let diagram=''
-  for(let r=1;r<=2;r++){
+  for(let r=start+1;r<=start+2;r++){
    const link=(a,b)=>{
-    const x=px(a),y=py(r-1),dx=px(b)-x,dy=135,len=Math.hypot(dx,dy)
+    const x=px(a),y=py(r-1-start),dx=px(b)-x,dy=135,len=Math.hypot(dx,dy)
     const on=active[r].has(b),self=a===b
+    if(!on)return ''
     const color=on?(self?'#91bdff':'#52e4c9'):'#34475e'
     const path='M'+(x+dx*32/len)+' '+(y+dy*32/len)+'L'+(px(b)-dx*35/len)+' '+(py(r)-dy*35/len)
     const marker=on?(self?'url(#tip)':'url(#edgeArrow)'):'none'
@@ -35,9 +37,9 @@
     src.forEach((a,k)=>{if(active[r].has(dst[k])===on) diagram+=link(a,dst[k])})
    }
   }
-  for(let r=0;r<3;r++){
-   let y=py(r)
-   diagram+=label(47,y-2,['Input','Layer 1','Layer 2'][r],r===depth?'#52e4c9':'#c3d3e6',17)+label(47,y+20,r?'32 each':'38 each','#95abc7',15)
+  for(let r=start;r<start+3;r++){
+   let y=py(r-start)
+   diagram+=label(47,y-2,r?'Layer '+r:'Input',r===depth?'#52e4c9':'#c3d3e6',17)+label(47,y+20,r?'32 each':'38 each','#95abc7',15)
    atoms.forEach((t,i)=>{
     const on=active[r].has(i),focus=i===target&&r===depth
     const color=on?(i===2?'#ffc185':'#82bdff'):'#637694'
@@ -54,12 +56,17 @@
    target===1?'C₂ receives separate messages from C₁ and O. Both are one bond away. It combines them with its own state.':name+' receives a message from C₂ through their bond. '+other+' is two bonds away, so its own vector cannot reach '+name+' in this round.',
    target===1?'Both neighbors send their updated states through another round of message passing. C₂ already had access to all three atoms after layer 1. Now it can combine richer descriptions.':'Follow '+other+' → C₂ → '+name+'. The first layer updated C₂ using '+other+'. The second layer uses that updated C₂ to send a message to '+name+'. No direct bond between the two ends is needed.'
   ]
-  $('hopNarrative').innerHTML='<h3>'+['Before any messages','One hop','Two hops'][depth]+'</h3><p>'+stories[depth]+'</p><p class="sources">Contributing input nodes <b>'+atoms.filter((_,i)=>active[0].has(i)).join(' · ')+'</b></p>'
+  for(let k=3;k<=6;k++) stories[k]='All three atoms are already within reach. Layer '+k+' reuses the bond features with new weights and the previous layer’s atom states. Compare the 32 values below as you step forward.'
+  const state=trace.layers[depth][target]
+  const magnitude=Math.max(...state.map(Math.abs),0.001)
+  const bars=state.map((v,i)=>`<i title="Slot ${i+1} · ${v.toFixed(3)}" style="background:${v<0?'#ffc185':'#52e4c9'};opacity:${.12+.88*Math.abs(v)/magnitude}"></i>`).join('')
+  $('hopNarrative').innerHTML='<h3>'+(['Before any messages','One hop','Two hops'][depth]||'Layer '+depth)+'</h3><p>'+stories[depth]+'</p><p class="sources">Contributing input nodes <b>'+atoms.filter((_,i)=>active[0].has(i)).join(' · ')+'</b></p>'
+  $('stateVector').innerHTML='<strong>'+name+' · '+state.length+' '+(depth?'learned values':'input features')+'</strong><div class="strip">'+bars+'</div><div class="note">First four slots ['+state.slice(0,4).map(v=>v.toFixed(3)).join(', ')+', …]</div>'
   $('hopMap').setAttribute('aria-label',stories[depth])
  }
  function stop(){
   clearTimeout(timer);timer=null;paused=false
-  $('hopPlay').textContent='▶ Play both layers'
+  $('hopPlay').textContent='▶ Play six layers'
  }
  buttons.forEach((button,i)=>button.onclick=()=>{stop();depth=i;render()})
  $('targetAtom').onchange=render
@@ -70,14 +77,15 @@
   $('hopPlay').textContent='Ⅱ Pause'
   function advance(){
    depth++;render()
-   if(depth===2)stop()
+   if(depth===6)stop()
    else timer=setTimeout(advance,3200)
   }
   timer=setTimeout(advance,1800)
  }
  window.addEventListener('hashchange',stop)
  render()
- const rows=trace.layers[2],max=Math.max(...trace.max)
+ teachVectors(ethanol,trace)
+ const rows=trace.layers[6],max=Math.max(...trace.max)
  const fmt=n=>n.toFixed(3)
  const channel=$('channel')
  trace.max.forEach((_,i)=>channel.add(new Option(String(i+1),String(i))))

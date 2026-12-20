@@ -63,7 +63,7 @@ function explainPrediction(z){
  </div>`
 }
 $('run').onclick=()=>{$('result').innerHTML=explainPrediction(predict(current))}
-const names=['Random · 6 layers','Random · 1 layer','Random · 2 layers','Scaffold · 2 layers (demo)','Scaffold · 2 layers, regularized']
+const names=['Random · 6 layers (demo)','Random · 1 layer','Random · 2 layers','Scaffold · 2 layers','Scaffold · 2 layers, regularized']
 $('rows').innerHTML=metrics.map((m,i)=>'<tr><td>'+names[i]+'</td>'+['accuracy','roc_auc','precision','sensitivity'].map(k=>'<td>'+(k==='roc_auc'?m[k].toFixed(3):(100*m[k]).toFixed(1)+'%')+'</td>').join('')+'</tr>').join('')
 $('sample').addEventListener('change',()=>{if($('sample').selectedIndex===examples.length)document.querySelector('details').open=true})
 let plot=''
